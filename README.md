@@ -46,7 +46,7 @@ https://vasark.github.io/life-fit_gym_log/
 開発や動作確認のためにローカルで動かす場合は、次の手順で実行できます。
 
 1. このリポジトリをクローン、またはダウンロードします。
-2. `gym_log.html` をブラウザで開きます。VS Code の Live Server など、ローカルサーバー経由で開いてもかまいません。
+2. `index.html` をブラウザで開きます。VS Code の Live Server など、ローカルサーバー経由で開いてもかまいません。
 
 ```bash
 git clone https://github.com/vasark/life-fit_gym_log.git
