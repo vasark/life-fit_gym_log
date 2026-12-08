@@ -186,6 +186,10 @@ class Records {
                     Number(reps.value) <= 0
                 ) return;
 
+                // 今入力している欄を覚えておく（何番目のセットの、重量かrepか）
+                const cardIndex = Utils.$$('#sets-list .set-card').indexOf(card);
+                const field = document.activeElement === weight ? '.set-weight' : '.set-reps';
+
                 Records.captureSetInputs();
                 Records.setRows.push({
                     weight: '',
@@ -193,8 +197,15 @@ class Records {
                 });
                 Records.renderSets();
 
-                const nextWeight = Utils.$$('.set-weight').at(-1);
-                if (nextWeight) nextWeight.focus();
+                // 作り直したあとの、同じ欄にフォーカスを戻す（カーソルは文字の末尾）
+                const target = Utils.$$('#sets-list .set-card')[cardIndex]?.querySelector(field);
+
+                if (target) {
+                    target.focus();
+                    const v = target.value;
+                    target.value = '';
+                    target.value = v;
+                }
                 
             };
 
