@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta name="theme-color" content="#0b1210">
+        
+        <title>Gym Log</title>
+
+        <link rel="stylesheet" href="gym_log.css">
+        <link rel="apple-touch-icon" href="lifefit_icon.png">
+        <link rel="icon" type="image/png" href="lifefit_icon.png">
+
+        <script src="src/utils.js"></script>
+        <script src="src/record.js"></script>
+        <script src="src/calendar.js"></script>
+        <script src="src/graph.js"></script>
+        <script src="src/settings.js"></script>
+        <script src="src/body.js"></script>
+    </head>
+    <body>
+        <div class="app-shell">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">TRAINING JOURNAL</p>
+                    <h1>Gym Log<span>.</span></h1>
+                </div>
+                <div class="header-mark" aria-hidden="true">↗︎</div>
+            </header>
+
+            <nav class="tabs" aria-label="メインメニュー">
+                <button class="tab active" data-tab="record" type="button">記録</button>
+                <button class="tab" data-tab="calendar" type="button">カレンダー</button>
+                <button class="tab" data-tab="graph" type="button">グラフ</button>
+                <button class="tab" data-tab="settings" type="button">設定</button>
+            </nav>
+
+            <main>
+                <section id="panel-record" class="panel active">
+                    <!-- Record content goes here -->
+                    <div class="section-heading">
+                        <p class="eyebrow">NEW SESSION</p>
+                        <h2>トレーニングを記録</h2>
+                    </div>
+
+                    <div class="card">
+                        <label for="record-date">トレーニング日付</label>
+                        <input id="record-date" type="date">
+                        <div id="gym-store-wrap" class="hidden">
+                            <label for="gym-store">利用店舗</label>
+                            <select id="gym-store">
+                                <option value="">店舗を選択してください</option>
+                            </select>
+
+                            <div id="custom-store-wrap" class="hidden">
+                                <label for="custom-store">店舗名</label>
+                                <input id="custom-store" type="text" maxlength="60" placeholder="店舗名を入力してください">
+                            </div>
+                        </div>
+
+                        <label for="body-part">部位</label>
+                        <select id="body-part">
+                            <option value="">部位を選択</option>
+                            <option>胸</option>
+                            <option>肩</option>
+                            <option>背中</option>
+                            <option>腕</option>
+                            <option>足</option>
+                            <option>その他</option>
+                        </select>
+
+                        <label for="exercise">種目</label>
+                        <select id="exercise" disabled>
+                            <option value="">先に部位を選択</option>
+                        </select>
+                        <div id="custom-exercise-wrap" class="hidden">
+                            <label for="custom-exercise">種目名</label>
+                            <input id="custom-exercise" type="text" maxlength="60" placeholder="種目名を入力">
+                        </div>
+                    </div>
+
+                    <div id="set-entry" class="hidden">
+                        <div class="section-heading compact">
+                            <div>
+                                <p class="eyebrow">WORK SETS</p>
+                                <h2 id="selected-exercise-title">セット入力</h2>
+                            </div>
+                            <span id="set-count" class="count-pill">0 SET</span>
+                        </div>
+                        <div id="sets-list"></div>
+                        <button id="add-set" class="button secondary full hidden" type="button">+ セット数を追加</button>
+                        <div class="save-row">
+                            <p class="muted small">入力した内容はこの端末内に保存されます。</p>
+                            <button id="save-record" class="button primary full" type="button">記録する<span>→</span></button>
+                            <button id="cancel-edit" class="button secondary full hidden" type="button">編集をキャンセル</button>
+                        </div>
+                    </div>
+                    <div class="notice">
+                        <span class="notice-icon">i</span>
+                        <p>記録はブラウザ内に保存されます。ブラウザのデータも消去すると消えるため、必要に応じてバックアップしてください。</p>
+                    </div>
+                </section>
+
+                <section id="panel-calendar" class="panel">
+                    <!-- Calendar content goes here -->
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR CONSISTENCY</p>
+                            <h2>カレンダー</h2>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="calendar-top">
+                            <button id="prev-month" class="icon-button" aria-label="前の月" type="button">‹</button>
+                            <h3 id="calendar-month"></h3>
+                            <button id="next-month" class="icon-button" aria-label="次の月" type="button">›</button>
+                        </div>
+
+                        <div class="attendance-stats">
+                            <div>
+                                <span id="month-visits" class="stat-number">0</span>
+                                <span class="stat-label">今月のジム回数</span>
+                            </div>
+                            <div>
+                                <span id="year-visits" class="stat-number">0</span>
+                                <span class="stat-label">今年のジム回数</span>
+                            </div>
+                        </div>
+
+                        <div class="calendar-weekdays">
+                            <span>日</span>
+                            <span>月</span>
+                            <span>火</span>
+                            <span>水</span>
+                            <span>木</span>
+                            <span>金</span>
+                            <span>土</span>
+                        </div>
+                        
+                        <div id="calendar-grid" class="calendar-grid"></div>
+
+                        <p class="calendar-hint">日付を選択するとその日の記録、空白部分を選ぶと月全体の部位内訳を表示します。</p>
+                    </div>
+
+                    <div id="calendar-detail" class="card detail-card">
+                        <div class="empty-state">
+                            <span>◷</span>
+                            <h3>日付を選択してください</h3>
+                            <p>トレーニングの記録と部位の内訳をここに表示します。</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="panel-graph" class="panel">
+                    <!-- Graph content goes here -->
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PROGRESS OVER TIME</p>
+                            <h2>トレーニング分析</h2>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="segmented" role="group" aria-label="集計期間">
+                            <button class="period-button active" data-period="month" type="button">月間</button>
+                            <button class="period-button" data-period="year" type="button">年間</button>
+                        </div>
+
+                        <div class="period-navigation">
+                            <button id="prev-period" class="icon-button" type="button" aria-label="前の期間">‹</button>
+                            <h3 id="graph-period-title"></h3>
+                            <button id="next-period" class="icon-button" type="button" aria-label="次の期間">›</button>
+                        </div>
+
+                        <h3 class="subheading">部位別トレーニング割合</h3>
+                        <div id="graph-parts-chart" class="chart-wrap"></div>
+                        <div id="graph-parts-legend" class="legend"></div>
+                    </div>
+
+                    <div class="card">
+                        <p class="eyebrow">STRENGTH & VOLUME</p>
+                        <h2 class="card-title">部位別の推移</h2>
+                        <label for="trend-part">部位</label>
+                        <select id="trend-part">
+                            <option>胸</option>
+                            <option>肩</option>
+                            <option>背中</option>
+                            <option>腕</option>
+                            <option>足</option>
+                            <option>その他</option>
+                        </select>
+                        <label for="trend-exercise">種目</label>
+                        <select id="trend-exercise">
+                            <option value="">
+                                すべての種目
+                            </option>
+                        </select>
+                        <p class="muted small">重量 × rep数 × set数（ボリューム）の推移。各記録日のセットごとの重量×rep数×set数の合計を表示します。</p>
+                        <div id="trend-chart" class="chart-wrap trend chart"></div>
+                        <div id="trend-summary" class="trend-summary"></div>
+                    </div>
+                </section>
+
+                <section id="panel-settings" class="panel">
+                    <!-- Settings content goes here -->
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">APP SETTINGS</p>
+                            <h2>設定</h2>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">契約期間</h3>
+
+                        <label for="contract-start">契約開始日</label>
+                        <input id="contract-start" type="date" value="2026-10-31">
+
+                        <label for="contract-end">契約終了日</label>
+                        <input id="contract-end" class="set-bottun-above" type="date" value="2027-10-25">
+
+                        <button id="save-contract" class="button primary full" type="button">契約期間を保存</button>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">店舗・料金管理</h3>
+
+                        <div id="store-list"></div>
+
+                        <div class="set-card">
+                            <h3 class="subheading">店舗を追加</h3>
+
+                            <label for="new-store-name">店舗名</label>
+                            <input id="new-store-name" type="text" placeholder="店舗名">
+
+                            <label for="new-store-price">月額料金(円)</label>
+                            <input id="new-store-price" class="set-bottun-above" type="number" placeholder="例：3058">
+
+                            <button id="add-store" class="button secondary full" type="button">＋ 店舗を追加</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">トレーニング管理</h3>
+
+                        <label for="settings-part">部位</label>
+                        <select id="settings-part">
+                            <option value="胸">胸</option>
+                            <option value="肩">肩</option>
+                            <option value="背中">背中</option>
+                            <option value="腕">腕</option>
+                            <option value="足">足</option>
+                            <option value="その他">その他</option>
+                        </select>
+
+                        <div id="exercise-settings-list"></div>
+
+                        <label for="new-exercise-name">種目を追加</label>
+                        <input id="new-exercise-name" class="set-bottun-above" type="text" placeholder="種目名">
+
+                        <button id="add-exercise" class="button secondary full" type="button">＋ 種目を追加</button>
+                    </div>
+
+                    <div class="card">
+                        <h3 id="card-title">ジム利用料金</h3>
+
+                        <p class="muted small">30日間の支払い周期ごとに、最も利用した店舗の料金を集計します。</p>
+
+                        <div id="gym-cost-summary"></div>
+                    </div>
+                </section>
+            </main>
+            <footer>
+                <span>GYM LOG</span>
+                <span>BUILD YOUR ROUTINE</span>
+            </footer>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </body>
+</html>
