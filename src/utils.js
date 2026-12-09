@@ -83,7 +83,7 @@ class Utils {
 
         return `
             <div class="donut-layout">
-                <canvas class="donut-canvas" width="400" height="400"
+                <canvas class="donut-canvas" width="300" height="300"
                     aria-label = ${Utils.escapeHTML(title)}の部位別円グラフ></canvas>
                     
                 <div class="legend">
