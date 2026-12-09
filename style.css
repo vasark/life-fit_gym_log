@@ -672,8 +672,6 @@ select option{
     max-width: 500px;
     flex: 0 0 auto;
     position: relative;
-    left: 50px;
-    top: 50px;
 }
 
 .legend {
@@ -686,7 +684,6 @@ select option{
     justify-content: center;
     gap: 10px;
     position: relative;
-    left: -50px
 }
 
 .legend-item {
