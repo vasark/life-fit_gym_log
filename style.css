@@ -660,33 +660,27 @@ select option{
 .donut-layout {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 20px;
     width: 100%;
     flex-wrap: nowrap;
 }
 
 .donut-canvas {
-    width: 60%;
+    width: 48%;
     height: auto;
-    max-width: 500px;
+    max-width: 280px;
     flex: 0 0 auto;
-    position: relative;
-    left: 25px;
-    top: 25px;
+    aspect-ratio: 1 / 1;
 }
 
 .legend {
     display: flex;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 0px;
     flex: 1;
     min-width: 0;
     flex-direction: column;
     justify-content: center;
     gap: 10px;
-    position: relative;
-    left: -15px;
 }
 
 .legend-item {
@@ -808,7 +802,7 @@ footer {
     .attendance-stats{padding:13px}
     .stat-number{font-size:23px}
     .donut-layout{gap:12px}
-    .donut-canvas{width:52%}
+    .donut-canvas{width:48%}
     .legend{gap:12px}
     .legend-item{font-size:11px;gap:5px}
 }
